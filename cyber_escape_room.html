@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CYBER ESCAPE ROOM</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 50% 30%, #16233a, #05070c 65%);
+    color: #e8f7ff;
+    font-family: "Courier New", monospace;
+    overflow: hidden;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 30px;
+
+    background: #070b12;
+    border-bottom: 1px solid #00d9ff;
+
+    box-shadow: 0 0 20px #00d9ff33;
+}
+
+.logo {
+    color: #00d9ff;
+    font-size: 26px;
+    font-weight: bold;
+
+    text-shadow:
+        0 0 10px #00d9ff;
+}
+
+.timer {
+    font-size: 25px;
+    color: #ff5252;
+    font-weight: bold;
+
+    text-shadow:
+        0 0 10px #ff5252;
+}
+
+.timer.warning {
+    animation: pulse 0.6s infinite;
+}
+
+@keyframes pulse {
+    50% {
+        transform: scale(1.08);
+    }
+}
+
+
+/* =========================
+   GAME
+========================= */
+
+.game {
+    height: calc(100vh - 80px);
+    position: relative;
+}
+
+
+/* =========================
+   ROOM
+========================= */
+
+.room {
+    position: relative;
+    width: 100%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            rgba(0,0,0,0.15),
+            rgba(0,0,0,0.5)
+        );
+}
+
+
+/* Floor */
+
+.floor {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 24%;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            #101722 0px,
+            #101722 70px,
+            #0b111a 71px,
+            #0b111a 140px
+        );
+
+    border-top: 2px solid #1d2b3e;
+}
+
+
+/* =========================
+   OBJECTS
+========================= */
+
+.object {
+    position: absolute;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s,
+        filter 0.2s;
+}
+
+.object:hover {
+    transform: scale(1.06);
+
+    filter:
+        drop-shadow(0 0 12px #00d9ff);
+}
+
+
+/* Computer */
+
+.computer {
+    left: 12%;
+    bottom: 22%;
+
+    width: 250px;
+}
+
+.monitor {
+    width: 250px;
+    height: 160px;
+
+    background: #070d14;
+
+    border: 8px solid #202a35;
+    border-radius: 12px;
+
+    box-shadow:
+        0 0 25px #00d9ff22;
+}
+
+.screen {
+    width: 100%;
+    height: 100%;
+
+    background:
+        radial-gradient(circle, #06202b, #02090d);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #00d9ff;
+    font-size: 13px;
+    text-align: center;
+}
+
+.stand {
+    width: 60px;
+    height: 45px;
+
+    background: #202a35;
+
+    margin: auto;
+}
+
+.base {
+    width: 110px;
+    height: 10px;
+
+    background: #202a35;
+
+    margin: auto;
+}
+
+
+/* Cabinet */
+
+.cabinet {
+    right: 15%;
+    bottom: 21%;
+
+    width: 190px;
+    height: 260px;
+
+    background: #17202b;
+
+    border: 3px solid #34495e;
+
+    border-radius: 8px;
+}
+
+.drawer {
+    height: 55px;
+
+    margin: 12px;
+
+    border: 2px solid #3d5268;
+
+    background: #111923;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #667b8f;
+}
+
+.handle {
+    width: 45px;
+    height: 6px;
+
+    background: #627789;
+
+    border-radius: 5px;
+}
+
+
+/* Painting */
+
+.painting {
+    left: 42%;
+    top: 13%;
+
+    width: 230px;
+    height: 160px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #182d4b,
+            #080d17
+        );
+
+    border: 12px solid #694c2b;
+
+    box-shadow:
+        0 0 20px #000;
+}
+
+.painting::after {
+    content: "◈";
+
+    display: flex;
+
+    height: 100%;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 65px;
+
+    color: #00d9ff;
+
+    text-shadow:
+        0 0 20px #00d9ff;
+}
+
+
+/* Keypad */
+
+.keypad {
+    right: 6%;
+    top: 18%;
+
+    width: 100px;
+    height: 140px;
+
+    background: #101820;
+
+    border: 2px solid #52687c;
+
+    border-radius: 8px;
+
+    padding: 10px;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 5px;
+}
+
+.key {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: #1b2733;
+
+    color: #8ea4b5;
+
+    border-radius: 4px;
+
+    font-size: 11px;
+}
+
+
+/* Door */
+
+.door {
+    left: 3%;
+    bottom: 21%;
+
+    width: 145px;
+    height: 330px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #121a23,
+            #253444,
+            #121a23
+        );
+
+    border: 5px solid #42566b;
+
+    box-shadow:
+        inset 0 0 20px #000;
+}
+
+.door-lock {
+    position: absolute;
+
+    right: 15px;
+    top: 50%;
+
+    width: 22px;
+    height: 40px;
+
+    background: #697c8e;
+
+    border-radius: 4px;
+}
+
+
+/* Box */
+
+.box {
+    left: 47%;
+    bottom: 12%;
+
+    width: 130px;
+    height: 90px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #76532e,
+            #3b2818
+        );
+
+    border: 4px solid #9a7040;
+
+    border-radius: 8px;
+}
+
+.box-lock {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 25px;
+    height: 30px;
+
+    background: #c29b55;
+
+    border-radius: 4px;
+}
+
+
+/* =========================
+   SIDE PANEL
+========================= */
+
+.side-panel {
+    position: absolute;
+
+    top: 20px;
+    right: 20px;
+
+    width: 260px;
+
+    background: #070d14dd;
+
+    border: 1px solid #00d9ff44;
+
+    border-radius: 10px;
+
+    padding: 15px;
+
+    backdrop-filter: blur(8px);
+}
+
+.side-panel h3 {
+    color: #00d9ff;
+
+    margin-top: 0;
+}
+
+.inventory {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 7px;
+}
+
+.item {
+    padding: 7px 9px;
+
+    background: #101b26;
+
+    border: 1px solid #263d52;
+
+    border-radius: 5px;
+
+    font-size: 12px;
+
+    color: #647d91;
+}
+
+.item.found {
+    color: #75ff9b;
+
+    border-color: #75ff9b;
+}
+
+
+/* =========================
+   MODAL
+========================= */
+
+.modal {
+    position: fixed;
+
+    inset: 0;
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    background: #000000cc;
+
+    z-index: 20;
+}
+
+.modal-box {
+    width: 90%;
+    max-width: 520px;
+
+    background: #080e15;
+
+    border: 1px solid #00d9ff;
+
+    border-radius: 12px;
+
+    padding: 25px;
+
+    box-shadow:
+        0 0 40px #00d9ff33;
+}
+
+.modal-title {
+    color: #00d9ff;
+
+    font-size: 22px;
+
+    margin-bottom: 15px;
+}
+
+.modal-text {
+    color: #a7bbc9;
+
+    line-height: 1.6;
+}
+
+input {
+    width: 100%;
+
+    margin-top: 15px;
+
+    padding: 13px;
+
+    background: #02070b;
+
+    border: 1px solid #00d9ff;
+
+    border-radius: 6px;
+
+    color: #00d9ff;
+
+    font-family: inherit;
+
+    outline: none;
+}
+
+button {
+    padding: 11px 18px;
+
+    margin-top: 12px;
+
+    background: transparent;
+
+    border: 1px solid #00d9ff;
+
+    color: #00d9ff;
+
+    border-radius: 6px;
+
+    font-family: inherit;
+
+    cursor: pointer;
+}
+
+button:hover {
+    background: #00d9ff;
+
+    color: #031016;
+
+    box-shadow:
+        0 0 15px #00d9ff66;
+}
+
+.close {
+    border-color: #607080;
+
+    color: #8ca0af;
+}
+
+
+/* =========================
+   END SCREEN
+========================= */
+
+#ending {
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 100;
+
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            circle,
+            #08222a,
+            #020405
+        );
+}
+
+.end-box {
+    text-align: center;
+
+    max-width: 650px;
+
+    padding: 45px;
+
+    border: 1px solid #00ffb3;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 0 50px #00ffb344;
+}
+
+.end-icon {
+    font-size: 80px;
+}
+
+.end-box h1 {
+    color: #00ffb3;
+
+    font-size: 42px;
+
+    text-shadow:
+        0 0 20px #00ffb3;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width: 900px) {
+
+    body {
+        overflow-y: auto;
+    }
+
+    .game {
+        height: auto;
+        min-height: calc(100vh - 80px);
+    }
+
+    .room {
+        min-height: 850px;
+    }
+
+    .side-panel {
+        position: absolute;
+
+        top: 20px;
+        left: 20px;
+        right: auto;
+
+        width: 220px;
+    }
+
+    .computer {
+        left: 8%;
+        bottom: 24%;
+        transform: scale(.75);
+        transform-origin: bottom left;
+    }
+
+    .cabinet {
+        right: 5%;
+        transform: scale(.75);
+        transform-origin: bottom right;
+    }
+
+    .painting {
+        left: 40%;
+        transform: scale(.7);
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header>
+
+    <div class="logo">
+        🔐 CYBER ESCAPE ROOM
+    </div>
+
+    <div
+        id="timer"
+        class="timer">
+
+        10:00
+
+    </div>
+
+</header>
+
+
+<!-- =========================
+     GAME
+========================= -->
+
+<div class="game">
+
+<div class="room">
+
+
+    <!-- FLOOR -->
+
+    <div class="floor"></div>
+
+
+    <!-- DOOR -->
+
+    <div
+        class="object door"
+        onclick="inspectDoor()">
+
+        <div class="door-lock"></div>
+
+    </div>
+
+
+    <!-- COMPUTER -->
+
+    <div
+        class="object computer"
+        onclick="openComputer()">
+
+        <div class="monitor">
+
+            <div class="screen">
+
+                SYSTEM<br>
+                LOCKED<br><br>
+                CLICK TO ACCESS
+
+            </div>
+
+        </div>
+
+        <div class="stand"></div>
+
+        <div class="base"></div>
+
+    </div>
+
+
+    <!-- PAINTING -->
+
+    <div
+        class="object painting"
+        onclick="inspectPainting()">
+
+    </div>
+
+
+    <!-- CABINET -->
+
+    <div
+        class="object cabinet"
+        onclick="openCabinet()">
+
+        <div class="drawer">
+            <div class="handle"></div>
+        </div>
+
+        <div class="drawer">
+            <div class="handle"></div>
+        </div>
+
+        <div class="drawer">
+            <div class="handle"></div>
+        </div>
+
+    </div>
+
+
+    <!-- BOX -->
+
+    <div
+        class="object box"
+        onclick="openBox()">
+
+        <div class="box-lock"></div>
+
+    </div>
+
+
+    <!-- KEYPAD -->
+
+    <div
+        class="object keypad"
+        onclick="openKeypad()">
+
+        <div class="key">1</div>
+        <div class="key">2</div>
+        <div class="key">3</div>
+
+        <div class="key">4</div>
+        <div class="key">5</div>
+        <div class="key">6</div>
+
+        <div class="key">7</div>
+        <div class="key">8</div>
+        <div class="key">9</div>
+
+    </div>
+
+
+    <!-- SIDE PANEL -->
+
+    <div class="side-panel">
+
+        <h3>🧠 MISSION</h3>
+
+        <p>
+            Escape the room before the
+            security system locks permanently.
+        </p>
+
+        <p>
+            🔎 Investigate everything.
+        </p>
+
+        <p>
+            🧩 Find the clues.
+        </p>
+
+        <p>
+            🔐 Unlock the door.
+        </p>
+
+
+        <h3>🎒 INVENTORY</h3>
+
+        <div class="inventory">
+
+            <div
+                id="clue1"
+                class="item">
+
+                🔍 Painting Clue
+
+            </div>
+
+            <div
+                id="clue2"
+                class="item">
+
+                📄 Computer Code
+
+            </div>
+
+            <div
+                id="clue3"
+                class="item">
+
+                🔑 Cabinet Key
+
+            </div>
+
+            <div
+                id="clue4"
+                class="item">
+
+                🧩 Final Code
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+</div>
+
+
+<!-- =========================
+     MODAL
+========================= -->
+
+<div
+    id="modal"
+    class="modal">
+
+    <div class="modal-box">
+
+        <div
+            id="modalTitle"
+            class="modal-title">
+
+        </div>
+
+        <div
+            id="modalText"
+            class="modal-text">
+
+        </div>
+
+        <div id="modalInput"></div>
+
+        <button
+            id="modalAction"
+            onclick="modalAction()">
+
+            Continue
+
+        </button>
+
+        <br>
+
+        <button
+            class="close"
+            onclick="closeModal()">
+
+            Close
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     ENDING
+========================= -->
+
+<div id="ending">
+
+    <div class="end-box">
+
+        <div class="end-icon">
+            🏆
+        </div>
+
+        <h1>
+            YOU ESCAPED!
+        </h1>
+
+        <p>
+            The security system has been bypassed.
+        </p>
+
+        <p>
+            You solved the Cyber Escape Room.
+        </p>
+
+        <p>
+            🕵️ <strong>Digital Detective</strong>
+        </p>
+
+        <button
+            onclick="location.reload()">
+
+            🔄 PLAY AGAIN
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   GAME STATE
+===================================================== */
+
+let timeLeft = 600;
+
+let paintingFound = false;
+
+let computerFound = false;
+
+let keyFound = false;
+
+let finalCodeFound = false;
+
+let currentAction = "";
+
+
+/* =====================================================
+   TIMER
+===================================================== */
+
+const timer =
+    document.getElementById("timer");
+
+
+const countdown =
+    setInterval(function() {
+
+        timeLeft--;
+
+        let minutes =
+            Math.floor(timeLeft / 60);
+
+        let seconds =
+            timeLeft % 60;
+
+        timer.textContent =
+            String(minutes).padStart(2,"0")
+            + ":" +
+            String(seconds).padStart(2,"0");
+
+
+        if(timeLeft <= 60) {
+
+            timer.classList.add(
+                "warning"
+            );
+
+        }
+
+
+        if(timeLeft <= 0) {
+
+            clearInterval(countdown);
+
+            timeExpired();
+
+        }
+
+    },1000);
+
+
+/* =====================================================
+   MODAL
+===================================================== */
+
+function openModal(
+    title,
+    text,
+    inputHTML = ""
+) {
+
+    document.getElementById(
+        "modalTitle"
+    ).textContent = title;
+
+    document.getElementById(
+        "modalText"
+    ).innerHTML = text;
+
+    document.getElementById(
+        "modalInput"
+    ).innerHTML = inputHTML;
+
+    document.getElementById(
+        "modal"
+    ).style.display = "flex";
+
+}
+
+
+function closeModal() {
+
+    document.getElementById(
+        "modal"
+    ).style.display = "none";
+
+}
+
+
+/* =====================================================
+   DOOR
+===================================================== */
+
+function inspectDoor() {
+
+    if(finalCodeFound) {
+
+        openModal(
+
+            "🚪 SECURITY DOOR",
+
+            `
+            The final lock is waiting.
+
+            <br><br>
+
+            You discovered the final code.
+
+            <br><br>
+
+            Enter it to escape.
+            `,
+
+            `
+            <input
+                id="answer"
+                placeholder="Enter final code..."
+            >
+            `
+
+        );
+
+        currentAction = "door";
+
+        return;
+
+    }
+
+
+    openModal(
+
+        "🚪 LOCKED DOOR",
+
+        `
+        The door is protected by
+        a digital keypad.
+
+        <br><br>
+
+        You need to discover the
+        <strong>4-digit escape code</strong>.
+        `
+
+    );
+
+}
+
+
+/* =====================================================
+   PAINTING
+===================================================== */
+
+function inspectPainting() {
+
+    if(paintingFound) {
+
+        openModal(
+
+            "🖼️ PAINTING",
+
+            `
+            You already investigated this painting.
+
+            <br><br>
+
+            The strange symbol appears
+            to be a clue.
+            `
+
+        );
+
+        return;
+
+    }
+
+
+    paintingFound = true;
+
+    document.getElementById(
+        "clue1"
+    ).classList.add("found");
+
+
+    openModal(
+
+        "🖼️ HIDDEN SYMBOL",
+
+        `
+        You move the painting.
+
+        <br><br>
+
+        Behind it you discover a
+        handwritten note:
+
+        <br><br>
+
+        <strong>
+        "The first digit is the number
+        of corners in the symbol."
+        </strong>
+
+        <br><br>
+
+        ◈
+
+        <br><br>
+
+        Four corners.
+        `
+
+    );
+
+}
+
+
+/* =====================================================
+   COMPUTER
+===================================================== */
+
+function openComputer() {
+
+    if(computerFound) {
+
+        openModal(
+
+            "💻 COMPUTER",
+
+            `
+            The computer displays:
+
+            <br><br>
+
+            <strong>
+            CODE FRAGMENT: 7 _ 2 _
+            </strong>
+
+            <br><br>
+
+            The missing digits must be
+            discovered elsewhere.
+            `
+
+        );
+
+        return;
+
+    }
+
+
+    computerFound = true;
+
+    document.getElementById(
+        "clue2"
+    ).classList.add("found");
+
+
+    openModal(
+
+        "💻 COMPUTER SYSTEM",
+
+        `
+        The monitor turns on.
+
+        <br><br>
+
+        ACCESS DENIED.
+
+        <br><br>
+
+        A message appears:
+
+        <br><br>
+
+        <strong>
+        "The second digit is hidden
+        in the cabinet."
+        </strong>
+
+        <br><br>
+
+        You also discover:
+
+        <br><br>
+
+        <strong>
+        CODE FRAGMENT: 7 _ 2 _
+        </strong>
+        `
+
+    );
+
+}
+
+
+/* =====================================================
+   CABINET
+===================================================== */
+
+function openCabinet() {
+
+    if(keyFound) {
+
+        openModal(
+
+            "🗄️ CABINET",
+
+            `
+            The cabinet is empty.
+
+            <br><br>
+
+            You already collected
+            the hidden key.
+            `
+
+        );
+
+        return;
+
+    }
+
+
+    if(!paintingFound) {
+
+        openModal(
+
+            "🗄️ LOCKED CABINET",
+
+            `
+            The cabinet drawer is locked.
+
+            <br><br>
+
+            Something tells you that
+            another object contains
+            a clue about it.
+            `
+
+        );
+
+        return;
+
+    }
+
+
+    keyFound = true;
+
+    document.getElementById(
+        "clue3"
+    ).classList.add("found");
+
+
+    openModal(
+
+        "🗄️ CABINET OPENED",
+
+        `
+        You notice the painting clue
+        gave you enough information
+        to inspect the correct drawer.
+
+        <br><br>
+
+        Inside you discover:
+
+        <br><br>
+
+        🔑 <strong>A small key</strong>
+
+        <br><br>
+
+        A note is attached:
+
+        <br><br>
+
+        <strong>
+        "The third digit is 9."
+        </strong>
+        `
+
+    );
+
+}
+
+
+/* =====================================================
+   BOX
+===================================================== */
+
+function openBox() {
+
+    if(!keyFound) {
+
+        openModal(
+
+            "📦 MYSTERIOUS BOX",
+
+            `
+            The box is locked.
+
+            <br><br>
+
+            There is a tiny keyhole.
+            `
+
+        );
+
+        return;
+
+    }
+
+
+    if(finalCodeFound) {
+
+        openModal(
+
+            "📦 EMPTY BOX",
+
+            `
+            You already recovered
+            the final clue.
+            `
+
+        );
+
+        return;
+
+    }
+
+
+    finalCodeFound = true;
+
+    document.getElementById(
+        "clue4"
+    ).classList.add("found");
+
+
+    openModal(
+
+        "📦 SECRET COMPARTMENT",
+
+        `
+        The key opens the box.
+
+        <br><br>
+
+        Inside is a final encrypted note:
+
+        <br><br>
+
+        <strong>
+        "7 4 9 2"
+        </strong>
+
+        <br><br>
+
+        The complete escape code
+        is revealed.
+
+        <br><br>
+
+        🔐 <strong>7492</strong>
+        `
+
+    );
+
+}
+
+
+/* =====================================================
+   KEYPAD
+===================================================== */
+
+function openKeypad() {
+
+    openModal(
+
+        "🔢 SECURITY KEYPAD",
+
+        `
+        The keypad is connected
+        to the main door.
+
+        <br><br>
+
+        Enter the four-digit code.
+        `,
+
+        `
+        <input
+            id="answer"
+            maxlength="4"
+            placeholder="____"
+        >
+        `
+
+    );
+
+    currentAction = "keypad";
+
+}
+
+
+/* =====================================================
+   MODAL ACTION
+===================================================== */
+
+function modalAction() {
+
+    if(
+        currentAction !== "keypad" &&
+        currentAction !== "door"
+    ) {
+
+        closeModal();
+
+        return;
+
+    }
+
+
+    const answer =
+        document.getElementById(
+            "answer"
+        ).value.trim();
+
+
+    if(answer === "7492") {
+
+        closeModal();
+
+        escapeRoom();
+
+    }
+
+    else {
+
+        document.getElementById(
+            "modalText"
+        ).innerHTML += `
+
+            <br><br>
+
+            <span style="
+                color:#ff5555;
+                font-weight:bold;
+            ">
+                ❌ INCORRECT CODE
+            </span>
+
+        `;
+
+    }
+
+}
+
+
+/* =====================================================
+   ESCAPE
+===================================================== */
+
+function escapeRoom() {
+
+    clearInterval(countdown);
+
+    document.getElementById(
+        "ending"
+    ).style.display = "flex";
+
+}
+
+
+/* =====================================================
+   TIME EXPIRED
+===================================================== */
+
+function timeExpired() {
+
+    document.getElementById(
+        "modalTitle"
+    ).textContent =
+        "🚨 SYSTEM LOCKDOWN";
+
+    document.getElementById(
+        "modalText"
+    ).innerHTML = `
+
+        The timer reached zero.
+
+        <br><br>
+
+        The security system has
+        permanently locked the room.
+
+        <br><br>
+
+        <strong>
+        GAME OVER
+        </strong>
+
+    `;
+
+    document.getElementById(
+        "modalInput"
+    ).innerHTML = "";
+
+    document.getElementById(
+        "modalAction"
+    ).textContent = "Restart";
+
+    document.getElementById(
+        "modalAction"
+    ).onclick =
+        function() {
+
+            location.reload();
+
+        };
+
+    document.getElementById(
+        "modal"
+    ).style.display = "flex";
+
+}
+
+
+/* =====================================================
+   KEYBOARD SHORTCUT
+===================================================== */
+
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        if(event.key === "Escape") {
+
+            closeModal();
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>
