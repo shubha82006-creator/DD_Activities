@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cyber Crime Scene</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    background:
+        radial-gradient(circle at top,#102020,#030606 65%);
+    color:#e7ffff;
+    font-family:"Courier New",monospace;
+    min-height:100vh;
+}
+
+header{
+    text-align:center;
+    padding:25px;
+    border-bottom:1px solid #00ffc3;
+    background:#030909ee;
+}
+
+.logo{
+    color:#00ffc3;
+    font-size:34px;
+    font-weight:bold;
+    text-shadow:
+        0 0 10px #00ffc3,
+        0 0 25px #00ffc3;
+}
+
+.subtitle{
+    color:#71918c;
+    margin-top:8px;
+}
+
+.container{
+    width:94%;
+    max-width:1200px;
+    margin:25px auto;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:
+        repeat(4,1fr);
+    gap:12px;
+    margin-bottom:20px;
+}
+
+.stat{
+    background:#071111;
+    border:1px solid #17443d;
+    border-radius:10px;
+    padding:15px;
+    text-align:center;
+}
+
+.stat-title{
+    color:#66827c;
+    font-size:12px;
+}
+
+.stat-value{
+    color:#00ffc3;
+    font-size:22px;
+    font-weight:bold;
+    margin-top:5px;
+}
+
+.timer{
+    height:8px;
+    background:#111c1c;
+    border-radius:10px;
+    overflow:hidden;
+    margin-bottom:25px;
+}
+
+#timerBar{
+    width:100%;
+    height:100%;
+    background:#00ffc3;
+    box-shadow:0 0 15px #00ffc3;
+}
+
+#timerBar.danger{
+    background:#ff4141;
+    box-shadow:0 0 15px #ff4141;
+}
+
+.intro{
+    text-align:center;
+    background:#071111;
+    border:1px solid #16443c;
+    padding:25px;
+    border-radius:14px;
+    margin-bottom:20px;
+}
+
+.intro h1{
+    color:#ff5252;
+    text-shadow:0 0 15px #ff5252;
+}
+
+.warning{
+    color:#ffbd4a;
+}
+
+.section-title{
+    color:#00ffc3;
+    border-bottom:1px solid #17443d;
+    padding-bottom:10px;
+    margin-top:30px;
+}
+
+.evidence-grid{
+    display:grid;
+    grid-template-columns:
+        repeat(3,1fr);
+    gap:15px;
+}
+
+.evidence{
+    background:#081212;
+    border:1px solid #1c403b;
+    border-radius:12px;
+    padding:20px;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.evidence:hover{
+    transform:translateY(-5px);
+    border-color:#00ffc3;
+    box-shadow:0 0 25px #00ffc322;
+}
+
+.evidence h3{
+    color:#00ffc3;
+}
+
+.evidence p{
+    color:#91aaa6;
+    line-height:1.5;
+}
+
+.evidence.opened{
+    border-color:#ffbd4a;
+}
+
+.suspects{
+    display:grid;
+    grid-template-columns:
+        repeat(5,1fr);
+    gap:12px;
+}
+
+.suspect{
+    background:#080f10;
+    border:1px solid #27423e;
+    border-radius:12px;
+    padding:15px;
+    text-align:center;
+    cursor:pointer;
+}
+
+.suspect:hover{
+    border-color:#00ffc3;
+}
+
+.suspect.selected{
+    border:2px solid #ffbd4a;
+    box-shadow:0 0 20px #ffbd4a33;
+}
+
+.avatar{
+    font-size:45px;
+}
+
+.suspect-name{
+    color:#00ffc3;
+    font-weight:bold;
+}
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:#000c;
+    z-index:50;
+    align-items:center;
+    justify-content:center;
+}
+
+.modal-box{
+    width:90%;
+    max-width:700px;
+    max-height:85vh;
+    overflow:auto;
+    background:#071111;
+    border:1px solid #00ffc3;
+    border-radius:15px;
+    padding:25px;
+    box-shadow:0 0 50px #00ffc333;
+}
+
+.close{
+    float:right;
+    color:#ff5555;
+    font-size:22px;
+    cursor:pointer;
+}
+
+.log{
+    background:#020707;
+    padding:12px;
+    margin:8px 0;
+    border-left:3px solid #00ffc3;
+    color:#9bb4af;
+}
+
+.suspicious{
+    border-left-color:#ff4545;
+    color:#ff8b8b;
+}
+
+.choice-area{
+    background:#071111;
+    border:1px solid #17443c;
+    padding:25px;
+    border-radius:14px;
+    margin-top:30px;
+}
+
+select{
+    width:100%;
+    padding:13px;
+    margin:8px 0 15px;
+    background:#020909;
+    color:#00ffc3;
+    border:1px solid #00ffc3;
+    border-radius:8px;
+    font-family:inherit;
+}
+
+button{
+    font-family:inherit;
+    cursor:pointer;
+}
+
+.submit{
+    width:100%;
+    padding:15px;
+    background:#00ffc3;
+    color:#02100c;
+    border:none;
+    border-radius:8px;
+    font-weight:bold;
+    font-size:16px;
+}
+
+.submit:hover{
+    box-shadow:0 0 25px #00ffc355;
+}
+
+.result{
+    display:none;
+    margin-top:20px;
+    padding:25px;
+    border-radius:12px;
+    background:#071111;
+}
+
+.success{
+    border:1px solid #66ff88;
+}
+
+.failure{
+    border:1px solid #ff4545;
+}
+
+#finalScreen{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:#000e;
+    z-index:100;
+    align-items:center;
+    justify-content:center;
+}
+
+.final-box{
+    width:90%;
+    max-width:650px;
+    padding:40px;
+    text-align:center;
+    background:#071111;
+    border:1px solid #00ffc3;
+    border-radius:16px;
+    box-shadow:0 0 70px #00ffc333;
+}
+
+.final-icon{
+    font-size:70px;
+}
+
+.final-box h1{
+    color:#00ffc3;
+    font-size:38px;
+    text-shadow:0 0 20px #00ffc3;
+}
+
+.big-score{
+    font-size:32px;
+    color:#ffbd4a;
+}
+
+.rank{
+    color:#00ffc3;
+    font-size:22px;
+}
+
+@media(max-width:800px){
+
+    .stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .evidence-grid{
+        grid-template-columns:1fr;
+    }
+
+    .suspects{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<header>
+
+<div class="logo">
+🕵️ CYBER CRIME SCENE
+</div>
+
+<div class="subtitle">
+DIGITAL FORENSICS INVESTIGATION SYSTEM
+</div>
+
+</header>
+
+
+<div class="container">
+
+
+<div class="stats">
+
+<div class="stat">
+<div class="stat-title">TIME</div>
+<div class="stat-value" id="time">10:00</div>
+</div>
+
+<div class="stat">
+<div class="stat-title">SCORE</div>
+<div class="stat-value" id="score">0</div>
+</div>
+
+<div class="stat">
+<div class="stat-title">EVIDENCE</div>
+<div class="stat-value" id="evidenceCount">0/6</div>
+</div>
+
+<div class="stat">
+<div class="stat-title">LIVES</div>
+<div class="stat-value" id="lives">❤️❤️❤️</div>
+</div>
+
+</div>
+
+
+<div class="timer">
+<div id="timerBar"></div>
+</div>
+
+
+<div class="intro">
+
+<h1>🚨 SECURITY BREACH DETECTED</h1>
+
+<p>
+At <strong>02:17 AM</strong>, the university
+research server was compromised.
+</p>
+
+<p>
+A confidential research database was downloaded.
+</p>
+
+<p class="warning">
+⚠️ Five people had legitimate access.
+</p>
+
+<p>
+Your mission is to determine:
+</p>
+
+<h3>
+WHO DID IT? &nbsp; HOW? &nbsp; WHY?
+</h3>
+
+</div>
+
+
+<h2 class="section-title">
+📁 DIGITAL EVIDENCE
+</h2>
+
+
+<div class="evidence-grid">
+
+
+<div class="evidence"
+onclick="openEvidence('login')">
+
+<h3>💻 Login Records</h3>
+
+<p>
+Investigate suspicious login activity.
+</p>
+
+</div>
+
+
+<div class="evidence"
+onclick="openEvidence('email')">
+
+<h3>📧 Email Evidence</h3>
+
+<p>
+Inspect messages sent before the breach.
+</p>
+
+</div>
+
+
+<div class="evidence"
+onclick="openEvidence('network')">
+
+<h3>🌐 Network Logs</h3>
+
+<p>
+Trace suspicious IP activity.
+</p>
+
+</div>
+
+
+<div class="evidence"
+onclick="openEvidence('file')">
+
+<h3>📁 File Access</h3>
+
+<p>
+Discover which files were accessed.
+</p>
+
+</div>
+
+
+<div class="evidence"
+onclick="openEvidence('camera')">
+
+<h3>📹 CCTV Report</h3>
+
+<p>
+Check who was near the server room.
+</p>
+
+</div>
+
+
+<div class="evidence"
+onclick="openEvidence('usb')">
+
+<h3>🔌 USB Evidence</h3>
+
+<p>
+Investigate removable-device activity.
+</p>
+
+</div>
+
+
+</div>
+
+
+<h2 class="section-title">
+👥 SUSPECTS
+</h2>
+
+
+<div class="suspects">
+
+
+<div class="suspect"
+onclick="selectSuspect('Maya')"
+id="Maya">
+
+<div class="avatar">👩‍💻</div>
+
+<div class="suspect-name">
+Maya
+</div>
+
+<p>
+Database Admin
+</p>
+
+</div>
+
+
+<div class="suspect"
+onclick="selectSuspect('Arjun')"
+id="Arjun">
+
+<div class="avatar">👨‍💻</div>
+
+<div class="suspect-name">
+Arjun
+</div>
+
+<p>
+Network Engineer
+</p>
+
+</div>
+
+
+<div class="suspect"
+onclick="selectSuspect('Riya')"
+id="Riya">
+
+<div class="avatar">👩‍🔬</div>
+
+<div class="suspect-name">
+Riya
+</div>
+
+<p>
+Researcher
+</p>
+
+</div>
+
+
+<div class="suspect"
+onclick="selectSuspect('Kabir')"
+id="Kabir">
+
+<div class="avatar">🧑‍💼</div>
+
+<div class="suspect-name">
+Kabir
+</div>
+
+<p>
+IT Support
+</p>
+
+</div>
+
+
+<div class="suspect"
+onclick="selectSuspect('Dev')"
+id="Dev">
+
+<div class="avatar">👨‍🔬</div>
+
+<div class="suspect-name">
+Dev
+</div>
+
+<p>
+Research Assistant
+</p>
+
+</div>
+
+
+</div>
+
+
+<div class="choice-area">
+
+<h2>
+🔎 FINAL ACCUSATION
+</h2>
+
+<p>
+After investigating the evidence,
+submit your theory.
+</p>
+
+
+<label>
+WHO IS THE ATTACKER?
+</label>
+
+<select id="attacker">
+
+<option value="">
+-- Select Suspect --
+</option>
+
+<option>Maya</option>
+<option>Arjun</option>
+<option>Riya</option>
+<option>Kabir</option>
+<option>Dev</option>
+
+</select>
+
+
+<label>
+HOW DID THEY GET ACCESS?
+</label>
+
+<select id="method">
+
+<option value="">
+-- Select Attack Method --
+</option>
+
+<option>Phishing</option>
+<option>Stolen USB</option>
+<option>Password Sharing</option>
+<option>Brute Force</option>
+<option>Insider Access</option>
+
+</select>
+
+
+<label>
+WHAT WAS THE MOTIVE?
+</label>
+
+<select id="motive">
+
+<option value="">
+-- Select Motive --
+</option>
+
+<option>Financial Gain</option>
+<option>Academic Revenge</option>
+<option>Data Theft</option>
+<option>Curiosity</option>
+<option>Competition</option>
+
+</select>
+
+
+<button
+class="submit"
+onclick="submitCase()">
+
+🚨 SUBMIT FINAL INVESTIGATION
+
+</button>
+
+
+<div
+id="result"
+class="result">
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+<!-- EVIDENCE MODAL -->
+
+
+<div
+id="modal"
+class="modal">
+
+<div class="modal-box">
+
+<span
+class="close"
+onclick="closeModal()">
+✕
+</span>
+
+<h2 id="modalTitle"></h2>
+
+<div id="modalContent"></div>
+
+</div>
+
+</div>
+
+
+<!-- FINAL SCREEN -->
+
+
+<div id="finalScreen">
+
+<div class="final-box">
+
+<div class="final-icon">
+🏆
+</div>
+
+<h1>
+CASE CLOSED
+</h1>
+
+<p>
+Your investigation is complete.
+</p>
+
+<div class="big-score">
+
+<span id="finalScore">
+0
+</span>
+XP
+
+</div>
+
+<br>
+
+<div class="rank"
+id="finalRank">
+CYBER DETECTIVE
+</div>
+
+<br>
+
+<p id="finalMessage"></p>
+
+<button
+class="submit"
+onclick="location.reload()">
+
+🔄 INVESTIGATE AGAIN
+
+</button>
+
+</div>
+
+</div>
+
+
+<script>
+
+
+/* =========================================
+   GAME VARIABLES
+========================================= */
+
+let score = 0;
+
+let evidenceOpened = [];
+
+let lives = 3;
+
+let selectedSuspect = "";
+
+let timeLeft = 600;
+
+let gameOver = false;
+
+
+/* =========================================
+   CORRECT CASE
+========================================= */
+
+const correctCase = {
+
+    attacker:"Kabir",
+
+    method:"Stolen USB",
+
+    motive:"Data Theft"
+
+};
+
+
+/* =========================================
+   EVIDENCE
+========================================= */
+
+const evidence = {
+
+
+login:{
+
+title:"💻 LOGIN RECORDS",
+
+content:`
+
+<div class="log">
+01:43 AM — Maya — Successful login
+</div>
+
+<div class="log">
+01:51 AM — Arjun — Successful login
+</div>
+
+<div class="log">
+02:03 AM — Riya — Successful login
+</div>
+
+<div class="log suspicious">
+02:16 AM — Kabir — USB device detected
+</div>
+
+<div class="log">
+02:19 AM — Dev — Failed login
+</div>
+
+<p>
+⚠️ Kabir's account accessed the server
+one minute before the database download.
+</p>
+
+`
+
+},
+
+
+email:{
+
+title:"📧 EMAIL EVIDENCE",
+
+content:`
+
+<div class="log">
+FROM: Kabir<br>
+TO: external@example.com<br>
+SUBJECT: "Files"
+</div>
+
+<div class="log">
+"I found something interesting.
+We should talk."
+</div>
+
+<p>
+The message was sent three days
+before the incident.
+</p>
+
+`
+
+},
+
+
+network:{
+
+title:"🌐 NETWORK LOGS",
+
+content:`
+
+<div class="log">
+02:17:02 — Internal server
+connection established
+</div>
+
+<div class="log">
+02:17:04 — 4.2 GB transfer initiated
+</div>
+
+<div class="log suspicious">
+02:17:31 — External connection blocked
+</div>
+
+<div class="log">
+02:18:10 — Transfer completed
+</div>
+
+<p>
+The transfer began from inside
+the university network.
+</p>
+
+`
+
+},
+
+
+file:{
+
+title:"📁 FILE ACCESS",
+
+content:`
+
+<div class="log">
+Research/database/main.db
+</div>
+
+<div class="log">
+Research/database/users.db
+</div>
+
+<div class="log suspicious">
+Research/confidential/results.zip
+</div>
+
+<p>
+The attacker specifically accessed
+the confidential research archive.
+</p>
+
+`
+
+},
+
+
+camera:{
+
+title:"📹 CCTV REPORT",
+
+content:`
+
+<div class="log">
+01:55 AM — Maya enters lab
+</div>
+
+<div class="log">
+02:01 AM — Maya leaves lab
+</div>
+
+<div class="log">
+02:09 AM — Kabir enters server corridor
+</div>
+
+<div class="log suspicious">
+02:15 AM — Kabir remains near server room
+</div>
+
+<div class="log">
+02:21 AM — Kabir leaves
+</div>
+
+`
+
+},
+
+
+usb:{
+
+title:"🔌 USB FORENSICS",
+
+content:`
+
+<div class="log">
+Device: Kingston USB
+</div>
+
+<div class="log">
+Connected: 02:16:08
+</div>
+
+<div class="log suspicious">
+Files copied: results.zip
+</div>
+
+<div class="log">
+Disconnected: 02:18:42
+</div>
+
+<p>
+⚠️ The USB was connected immediately
+before the confidential archive was copied.
+</p>
+
+`
+
+}
+
+};
+
+
+/* =========================================
+   OPEN EVIDENCE
+========================================= */
+
+function openEvidence(type){
+
+    if(gameOver)
+        return;
+
+
+    if(!evidenceOpened.includes(type)){
+
+        evidenceOpened.push(type);
+
+        score += 25;
+
+        updateStats();
+
+    }
+
+
+    document.getElementById(
+        "modalTitle"
+    ).innerHTML =
+        evidence[type].title;
+
+
+    document.getElementById(
+        "modalContent"
+    ).innerHTML =
+        evidence[type].content;
+
+
+    document.getElementById(
+        "modal"
+    ).style.display =
+        "flex";
+
+
+}
+
+
+/* =========================================
+   CLOSE
+========================================= */
+
+function closeModal(){
+
+    document.getElementById(
+        "modal"
+    ).style.display =
+        "none";
+
+}
+
+
+/* =========================================
+   SELECT SUSPECT
+========================================= */
+
+function selectSuspect(name){
+
+    selectedSuspect = name;
+
+    document.querySelectorAll(
+        ".suspect"
+    ).forEach(
+        el =>
+        el.classList.remove(
+            "selected"
+        )
+    );
+
+
+    document.getElementById(
+        name
+    ).classList.add(
+        "selected"
+    );
+
+
+    document.getElementById(
+        "attacker"
+    ).value =
+        name;
+
+}
+
+
+/* =========================================
+   SUBMIT CASE
+========================================= */
+
+function submitCase(){
+
+    if(gameOver)
+        return;
+
+
+    const attacker =
+        document.getElementById(
+            "attacker"
+        ).value;
+
+
+    const method =
+        document.getElementById(
+            "method"
+        ).value;
+
+
+    const motive =
+        document.getElementById(
+            "motive"
+        ).value;
+
+
+    if(
+        !attacker ||
+        !method ||
+        !motive
+    ){
+
+        alert(
+            "⚠️ Complete all three parts of the investigation."
+        );
+
+        return;
+
+    }
+
+
+    let correct = 0;
+
+
+    if(
+        attacker ===
+        correctCase.attacker
+    )
+        correct++;
+
+
+    if(
+        method ===
+        correctCase.method
+    )
+        correct++;
+
+
+    if(
+        motive ===
+        correctCase.motive
+    )
+        correct++;
+
+
+    const result =
+        document.getElementById(
+            "result"
+        );
+
+
+    if(correct === 3){
+
+        score += 500;
+
+        if(evidenceOpened.length === 6)
+            score += 200;
+
+
+        result.className =
+            "result success";
+
+
+        result.style.display =
+            "block";
+
+
+        result.innerHTML = `
+
+        <h2>
+        🎉 CASE SOLVED!
+        </h2>
+
+        <p>
+        Excellent forensic investigation.
+        </p>
+
+        <p>
+        👤 Attacker:
+        <strong>Kabir</strong>
+        </p>
+
+        <p>
+        🔌 Method:
+        <strong>Stolen USB</strong>
+        </p>
+
+        <p>
+        📁 Motive:
+        <strong>Data Theft</strong>
+        </p>
+
+        <p>
+        You correctly reconstructed
+        the attack.
+        </p>
+
+        `;
+
+
+        updateStats();
+
+
+        setTimeout(
+            endGame,
+            2500
+        );
+
+    }
+
+    else{
+
+        lives--;
+
+        updateStats();
+
+
+        result.className =
+            "result failure";
+
+
+        result.style.display =
+            "block";
+
+
+        result.innerHTML = `
+
+        <h2>
+        ❌ INVESTIGATION INCOMPLETE
+        </h2>
+
+        <p>
+        You identified
+        <strong>${correct}/3</strong>
+        parts correctly.
+        </p>
+
+        <p>
+        Review the evidence and try again.
+        </p>
+
+        `;
+
+
+        if(lives <= 0){
+
+            gameOver = true;
+
+            setTimeout(
+                endGame,
+                1800
+            );
+
+        }
+
+    }
+
+}
+
+
+/* =========================================
+   TIMER
+========================================= */
+
+setInterval(
+
+function(){
+
+    if(gameOver)
+        return;
+
+
+    timeLeft--;
+
+
+    updateTimer();
+
+
+    if(timeLeft <= 0){
+
+        gameOver = true;
+
+        endGame();
+
+    }
+
+},
+1000
+);
+
+
+/* =========================================
+   UPDATE TIMER
+========================================= */
+
+function updateTimer(){
+
+    const minutes =
+        Math.floor(
+            timeLeft / 60
+        );
+
+
+    const seconds =
+        timeLeft % 60;
+
+
+    document.getElementById(
+        "time"
+    ).textContent =
+        String(minutes).padStart(2,"0")
+        + ":"
+        +
+        String(seconds).padStart(2,"0");
+
+
+    const percentage =
+        (timeLeft / 600) * 100;
+
+
+    document.getElementById(
+        "timerBar"
+    ).style.width =
+        percentage + "%";
+
+
+    if(timeLeft <= 60){
+
+        document.getElementById(
+            "timerBar"
+        ).classList.add(
+            "danger"
+        );
+
+    }
+
+}
+
+
+/* =========================================
+   UPDATE STATS
+========================================= */
+
+function updateStats(){
+
+    document.getElementById(
+        "score"
+    ).textContent =
+        score;
+
+
+    document.getElementById(
+        "evidenceCount"
+    ).textContent =
+        evidenceOpened.length
+        + "/6";
+
+
+    let hearts = "";
+
+    for(
+        let i=0;
+        i<lives;
+        i++
+    ){
+
+        hearts += "❤️";
+
+    }
+
+
+    for(
+        let i=lives;
+        i<3;
+        i++
+    ){
+
+        hearts += "🖤";
+
+    }
+
+
+    document.getElementById(
+        "lives"
+    ).textContent =
+        hearts;
+
+}
+
+
+/* =========================================
+   END GAME
+========================================= */
+
+function endGame(){
+
+    gameOver = true;
+
+
+    document.getElementById(
+        "finalScreen"
+    ).style.display =
+        "flex";
+
+
+    document.getElementById(
+        "finalScore"
+    ).textContent =
+        score;
+
+
+    let rank =
+        "ROOKIE";
+
+
+    let message =
+        "";
+
+
+    if(score >= 850){
+
+        rank =
+            "🏆 PHANTOM FORENSIC EXPERT";
+
+        message =
+            "Outstanding! You examined the evidence carefully and reconstructed the entire attack.";
+
+    }
+
+    else if(score >= 650){
+
+        rank =
+            "🕵️ CYBER DETECTIVE";
+
+        message =
+            "Excellent investigation. You successfully connected most of the digital evidence.";
+
+    }
+
+    else if(score >= 400){
+
+        rank =
+            "🔍 DIGITAL INVESTIGATOR";
+
+        message =
+            "Good work. Your investigation uncovered important parts of the breach.";
+
+    }
+
+    else{
+
+        rank =
+            "🧑‍💻 ROOKIE DETECTIVE";
+
+        message =
+            "The case remains difficult. Investigate the evidence more carefully next time.";
+
+    }
+
+
+    document.getElementById(
+        "finalRank"
+    ).textContent =
+        rank;
+
+
+    document.getElementById(
+        "finalMessage"
+    ).textContent =
+        message;
+
+}
+
+
+updateStats();
+
+</script>
+
+</body>
+</html>
